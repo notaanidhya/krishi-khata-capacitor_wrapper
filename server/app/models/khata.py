@@ -18,6 +18,10 @@ class KhataTransaction(Base):
         String(128), ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, index=True,
     )
+    farm_id = Column(
+        Integer, ForeignKey("farms.id", ondelete="SET NULL"),
+        nullable=True, index=True,
+    )
 
     type = Column(
         String(10), nullable=False,
@@ -46,6 +50,7 @@ class KhataTransaction(Base):
         return {
             "id": self.id,
             "user_id": self.user_id,
+            "farm_id": self.farm_id,
             "type": self.type,
             "amount": self.amount,
             "category": self.category,
